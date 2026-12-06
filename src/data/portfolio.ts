@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Central portfolio data for Anshul Nitin.
  * Every fact on the site comes from this file.
  */
@@ -24,10 +24,10 @@ export const profile = {
     website: 'https://anshulnitin-cyberspace.vercel.app/',
   },
   // Placeholder until the final resume PDF is added.
-  resumePdf: '/assets/Anshul_Nitin_Resume.pdf',
+  resumePdf: import.meta.env.BASE_URL + 'assets/Anshul_Nitin_Resume.pdf',
   portrait: {
-    src: '/assets/portrait-720.webp',
-    srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
+    src: import.meta.env.BASE_URL + 'assets/portrait-720.webp',
+    srcSet: `assets/portrait-420.webp 420w, assets/portrait-720.webp 720w, assets/portrait-1100.webp 1100w`,
     alt: 'Portrait of Anshul Nitin',
   },
   interests: ['Cybersecurity', 'Writing', 'Gaming'],
@@ -38,7 +38,7 @@ export const education = [
     school: 'SRM Institute of Science and Technology',
     place: 'Chennai, Tamil Nadu',
     degree: 'B.Tech - Computer Science and Engineering (Cyber Security)',
-    period: 'August 2026 – May 2030',
+    period: 'August 2026 â€“ May 2030',
     score: '',
   },
   {
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     id: 'project-ruenix',
     title: 'Project RUENIX',
     year: '2025',
-    genre: 'Research • Space Systems',
+    genre: 'Research â€¢ Space Systems',
     logline: 'An independent research concept for autonomous Martian brick manufacturing using local resources.',
     stack: ['Research', 'Systems Engineering', 'Technical Writing'],
     build: [
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       'Complete technical proposal and architecture diagrams',
     ],
     metrics: [
-      { value: '20–30 MPa', label: 'geopolymer strength benchmark' },
+      { value: '20â€“30 MPa', label: 'geopolymer strength benchmark' },
       { value: '<5%', label: 'planned water loss' },
       { value: '6', label: 'manufacturing steps mapped' },
       { value: 'International', label: 'finalist, Russia' },
@@ -107,12 +107,12 @@ export const projects: Project[] = [
     id: 'quant-order-book',
     title: 'Quantitative Order Book & Risk Engine',
     year: '2026',
-    genre: 'C++ • Systems • Finance',
+    genre: 'C++ â€¢ Systems â€¢ Finance',
     logline: 'A C++20 limit order book built for speed, with a real-time market depth view.',
     stack: ['C++20', 'CMake', 'GoogleTest', 'Python ctypes', 'WebSocket'],
     build: [
       'Built an O(1) price-time priority limit order book supporting limit, market, stop-loss, and stop-limit orders.',
-      'Reached about 412,000 orders/sec with 2.4 µs average latency and 6.6 µs p99 latency using zero-allocation memory pools and custom arenas.',
+      'Reached about 412,000 orders/sec with 2.4 Âµs average latency and 6.6 Âµs p99 latency using zero-allocation memory pools and custom arenas.',
     ],
     features: [
       'O(1) price-time priority matching',
@@ -122,8 +122,8 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: '412k', label: 'orders/sec' },
-      { value: '2.4 µs', label: 'average latency' },
-      { value: '6.6 µs', label: 'p99 latency' },
+      { value: '2.4 Âµs', label: 'average latency' },
+      { value: '6.6 Âµs', label: 'p99 latency' },
       { value: 'C++20', label: 'core engine' },
     ],
     github: 'https://github.com/anshulnitin-cyberspace',
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     id: 'avellaneda-stoikov-amm',
     title: 'Avellaneda-Stoikov AMM',
     year: '2026',
-    genre: 'Python • Quantitative Modeling',
+    genre: 'Python â€¢ Quantitative Modeling',
     logline: 'A market-making simulation based on the Avellaneda-Stoikov model.',
     stack: ['Python', 'NumPy', 'Matplotlib', 'C++ Submodule'],
     build: [
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     id: 'dmr-varohraa',
     title: 'DMR Varohraa',
     year: '2024',
-    genre: 'Robotics • Research • Technical Writing',
+    genre: 'Robotics â€¢ Research â€¢ Technical Writing',
     logline: 'A disaster management rover concept documented from mechanical design to sensor workflow and impact analysis.',
     stack: ['Research', 'Systems Design', 'Technical Documentation'],
     build: [
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     id: 'srm-swift-signin',
     title: 'SRM Swift Sign-In',
     year: '2026',
-    genre: 'Browser Extension • Productivity',
+    genre: 'Browser Extension â€¢ Productivity',
     logline: 'A Manifest V3 Chrome extension that speeds up SRMIST Google Workspace sign-in.',
     stack: ['JavaScript', 'Chrome Extension APIs', 'Manifest V3'],
     build: [
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     id: 'qr-file-transfer',
     title: 'QR File Transfer',
     year: '2026',
-    genre: 'Python • Networking • Utility',
+    genre: 'Python â€¢ Networking â€¢ Utility',
     logline: 'A local-network file sharing tool that connects devices through a QR code.',
     stack: ['Python', 'HTTP', 'QR Codes', 'Networking'],
     build: [
@@ -237,7 +237,7 @@ export const projects: Project[] = [
     id: 'simple-port-scanner',
     title: 'Simple Port Scanner',
     year: '2026',
-    genre: 'Python • Cybersecurity',
+    genre: 'Python â€¢ Cybersecurity',
     logline: 'A small TCP port scanner for checking reachable hosts and open ports.',
     stack: ['Python', 'Sockets', 'TCP/IP', 'Threading'],
     build: [
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     id: 'caesar-cipher',
     title: 'Caesar Cipher',
     year: '2026',
-    genre: 'Python • Cryptography',
+    genre: 'Python â€¢ Cryptography',
     logline: 'A small Caesar cipher tool for encrypting and decrypting text with a shift key.',
     stack: ['Python', 'Cryptography Basics', 'String Handling'],
     build: [
@@ -506,7 +506,7 @@ export const seasons: Season[] = [
   {
     number: 2,
     title: 'Enter SRMIST',
-    period: '2026 – Present',
+    period: '2026 â€“ Present',
     synopsis: 'B.Tech in Computer Science and Engineering with specialization in Cyber Security.',
     episodes: [
       {
@@ -514,7 +514,7 @@ export const seasons: Season[] = [
         title: 'Cyber Security',
         description: 'Started B.Tech CSE (Cyber Security) at SRM Institute of Science and Technology.',
         tags: ['B.Tech', 'CSE', 'Cyber Security'],
-        runtime: 'Aug 2026 – May 2030',
+        runtime: 'Aug 2026 â€“ May 2030',
         palette: ocean,
       },
       {
@@ -530,7 +530,7 @@ export const seasons: Season[] = [
   {
     number: 3,
     title: 'Research & Reports',
-    period: '2024 – 2025',
+    period: '2024 â€“ 2025',
     synopsis: 'Research projects that combined technical work with clear documentation.',
     episodes: [
       {
@@ -562,7 +562,7 @@ export const seasons: Season[] = [
         title: 'The Order Book',
         description: 'Built a C++20 limit order book with 412k orders/sec throughput and microsecond-level latency.',
         tags: ['C++20', 'Low Latency', 'WebSocket'],
-        runtime: 'Feb – Mar 2026',
+        runtime: 'Feb â€“ Mar 2026',
         palette: amber,
       },
       {
@@ -570,7 +570,7 @@ export const seasons: Season[] = [
         title: 'The Market Model',
         description: 'Implemented an Avellaneda-Stoikov market-making simulation with inventory-aware quoting and PnL telemetry.',
         tags: ['Python', 'NumPy', 'Quant'],
-        runtime: 'Apr – May 2026',
+        runtime: 'Apr â€“ May 2026',
         palette: ocean,
       },
       {
@@ -605,7 +605,7 @@ export type TopPick = { label: string; title: string; detail: string; palette: P
 
 export const topPicks: TopPick[] = [
   { label: 'Research highlight', title: 'Project RUENIX', detail: 'International Finalist, Russia (ORBITA)', palette: crimson },
-  { label: 'Systems build', title: 'Order Book Engine', detail: '412k orders/sec • 2.4 µs avg latency', palette: amber },
+  { label: 'Systems build', title: 'Order Book Engine', detail: '412k orders/sec â€¢ 2.4 Âµs avg latency', palette: amber },
   { label: 'Quant project', title: 'Avellaneda-Stoikov AMM', detail: 'Inventory-aware quoting and PnL telemetry', palette: ocean },
   { label: 'Research lead', title: 'DMR Varohraa', detail: 'Disaster management rover concept', palette: violet },
   { label: 'Academic path', title: 'CSE Cyber Security', detail: 'B.Tech at SRMIST', palette: jade },
@@ -616,7 +616,7 @@ export const topPicks: TopPick[] = [
   { label: 'Creative side', title: 'Writing & Content', detail: 'Research, reports, and storytelling', palette: violet },
 ];
 
-/** Slides for the "▶ Play Intro" cinematic sequence. */
+/** Slides for the "â–¶ Play Intro" cinematic sequence. */
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
 
 export const introSlides: IntroSlide[] = [];
@@ -662,11 +662,12 @@ export const viewerProfiles: {
 ];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & interests', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
+  about: { nav: 'About', card: 'About Me', meta: 'The Pilot â€¢ Education & interests', palette: violet },
+  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons â€¢ ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
   originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals`, palette: crimson },
   picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 picks', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
-  moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certifications.length} Certifications`, palette: crimson },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
+  moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments â€¢ ${certifications.length} Certifications`, palette: crimson },
+  story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume â€¢ View & download', palette: violet },
 };
+

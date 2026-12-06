@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { education, experience, profile } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
@@ -7,7 +7,7 @@ export default function About() {
     {
       k: 'Now',
       v: 'B.Tech, CSE (Cyber Security)',
-      s: education[0].score ? `${education[0].school} · ${education[0].score}` : education[0].school,
+      s: education[0].score ? `${education[0].school} Â· ${education[0].score}` : education[0].school,
     },
     ...(experience.length > 0
       ? [{ k: 'Experience', v: `${experience[0].role}, ${experience[0].company}`, s: experience[0].period }]
@@ -32,7 +32,7 @@ export default function About() {
               <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,#5a0b1b,#14060a_60%,#07070a)]" />
               <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
               <img
-                src="/assets/portrait-720.webp"
+                src={profile.portrait.src}
                 srcSet={profile.portrait.srcSet}
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 alt={profile.portrait.alt}
@@ -45,7 +45,7 @@ export default function About() {
                   <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
                   <p className="font-display text-3xl leading-none text-bone">{profile.displayName}</p>
                 </div>
-                <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">S01—S05</span>
+                <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">S01â€”S05</span>
               </div>
             </div>
           </Tilt>
@@ -59,9 +59,9 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: EASE }}
           >
-            “{profile.intro}”
+            â€œ{profile.intro}â€
           </motion.p>
-          <p className="mt-4 text-sm text-mist">— {profile.fullName}</p>
+          <p className="mt-4 text-sm text-mist">â€” {profile.fullName}</p>
 
           <motion.dl
             className="mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-2"
@@ -98,3 +98,4 @@ export default function About() {
     </>
   );
 }
+
