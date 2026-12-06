@@ -74,7 +74,7 @@ export default function Achievements() {
                     data-cursor="link"
                     className="relative mt-auto inline-flex min-h-10 items-center gap-1 pt-5 text-xs font-semibold tracking-wide text-bone underline decoration-[#d9b46a]/60 underline-offset-4 hover:decoration-[#d9b46a]"
                   >
-                    View certificate ?
+                    View certificate
                   </a>
                 )}
               </article>
@@ -86,9 +86,9 @@ export default function Achievements() {
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
-            Certified <span className="text-mist">? {certifications.length} credentials</span>
+            Certified <span className="text-mist">({certifications.length} credentials)</span>
           </h3>
-          <p className="text-xs text-smoke">{issuers.join(' ? ')}</p>
+          <p className="text-xs text-smoke">{issuers.join(' | ')}</p>
         </div>
         <div className="group/rail relative">
           <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
@@ -98,7 +98,7 @@ export default function Achievements() {
                 <>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                    <span className="text-sm text-smoke transition group-hover:text-bone">{c.image ? 'View image' : '?'}</span>
+                    <span className="text-sm text-smoke transition group-hover:text-bone">{c.image ? 'View image' : 'Open'}</span>
                   </div>
                   <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
                 </>
@@ -145,7 +145,7 @@ export default function Achievements() {
           <AnimatePresence>
             {openImage && (
               <motion.div
-                className="fixed inset-0 z-[160] flex items-center justify-center bg-black/92 p-3 backdrop-blur-md sm:p-6"
+                className="fixed inset-0 z-[160] flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -172,7 +172,7 @@ export default function Achievements() {
                         href={openImage.src}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-bone hover:bg-white/20 sm:px-4"
+                        className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-bone transition hover:bg-white/20 sm:px-4"
                       >
                         Open original
                       </a>
@@ -180,22 +180,22 @@ export default function Achievements() {
                         type="button"
                         onClick={() => setOpenImage(null)}
                         aria-label="Close certificate"
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-semibold text-bone transition hover:bg-white/20"
                       >
-                        ?
+                        X
                       </button>
                     </div>
                   </div>
                   <div className="overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
                     <img
                       src={openImage.src}
-                      alt={openImage.title}
-                      className="mx-auto block h-auto max-h-[75svh] w-auto max-w-full object-contain"
+                      alt={`${openImage.title} certificate`}
+                      className="mx-auto block h-auto max-h-[78svh] w-auto max-w-full rounded-sm object-contain"
                       loading="eager"
                       decoding="async"
                     />
                   </div>
-                  <p className="mt-2 text-center text-xs text-mist">Use &quot;Open original&quot; to view the full image in a new tab.</p>
+                  <p className="mt-2 text-center text-xs text-mist">Use Open original to view or download the full image.</p>
                 </motion.div>
               </motion.div>
             )}
