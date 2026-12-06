@@ -88,7 +88,7 @@ export default function Achievements() {
                 <>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                    <span className="text-sm text-smoke transition group-hover:text-bone">{c.image ? 'View' : '?'}</span>
+                    <span className="text-sm text-smoke transition group-hover:text-bone">{c.image ? 'View image' : '?'}</span>
                   </div>
                   <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
                 </>
@@ -132,7 +132,7 @@ export default function Achievements() {
         <AnimatePresence>
           {openImage && (
             <motion.div
-              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6"
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-3 backdrop-blur-md sm:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -173,17 +173,17 @@ export default function Achievements() {
                     </button>
                   </div>
                 </div>
-                <div className="min-h-0 overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
-                  <a href={openImage.src} target="_blank" rel="noreferrer" className="block" aria-label="Open certificate image in new tab">
-                    <img
-                      src={openImage.src}
-                      alt={openImage.title}
-                      className="mx-auto block h-auto w-full max-w-full object-contain"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </a>
+                <div className="overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
+                  <img
+                    src={openImage.src}
+                    alt={openImage.title}
+                    className="mx-auto block h-auto w-full max-w-none rounded-sm"
+                    style={{ maxWidth: '1400px' }}
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
+                <p className="mt-2 text-center text-xs text-mist">Scroll to view the full certificate, or use &quot;Open original&quot;.</p>
               </motion.div>
             </motion.div>
           )}
