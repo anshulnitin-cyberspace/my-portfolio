@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { achievements, certifications } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
@@ -27,6 +28,15 @@ export default function Achievements() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, [openImage]);
+
+  useEffect(() => {
+    if (!openImage) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
   }, [openImage]);
 
   return (
@@ -128,67 +138,70 @@ export default function Achievements() {
           </div>
           <RailButtons rail={rail} />
         </div>
-
-        <AnimatePresence>
-          {openImage && (
-            <motion.div
-              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-3 backdrop-blur-md sm:p-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpenImage(null)}
-              role="dialog"
-              aria-modal="true"
-              aria-label={openImage.title}
-            >
-              <motion.div
-                className="relative flex max-h-full w-full max-w-6xl flex-col"
-                initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.98 }}
-                transition={{ duration: 0.35, ease: EASE }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{openImage.issuer}</p>
-                    <h4 className="mt-1 text-base font-semibold text-bone sm:text-lg">{openImage.title}</h4>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <a
-                      href={openImage.src}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-bone hover:bg-white/20 sm:px-4"
-                    >
-                      Open original
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => setOpenImage(null)}
-                      aria-label="Close certificate"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
-                    >
-                      ?
-                    </button>
-                  </div>
-                </div>
-                <div className="overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
-                  <img
-                    src={openImage.src}
-                    alt={openImage.title}
-                    className="mx-auto block h-auto w-full max-w-none rounded-sm"
-                    style={{ maxWidth: '1400px' }}
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <p className="mt-2 text-center text-xs text-mist">Scroll to view the full certificate, or use &quot;Open original&quot;.</p>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {openImage && (
+              <motion.div
+                className="fixed inset-0 z-[160] flex items-center justify-center bg-black/92 p-3 backdrop-blur-md sm:p-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setOpenImage(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={openImage.title}
+              >
+                <motion.div
+                  className="relative flex max-h-full w-full max-w-6xl flex-col"
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="mb-3 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{openImage.issuer}</p>
+                      <h4 className="mt-1 text-base font-semibold text-bone sm:text-lg">{openImage.title}</h4>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <a
+                        href={openImage.src}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-bone hover:bg-white/20 sm:px-4"
+                      >
+                        Open original
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setOpenImage(null)}
+                        aria-label="Close certificate"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+                      >
+                        ?
+                      </button>
+                    </div>
+                  </div>
+                  <div className="overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
+                    <img
+                      src={openImage.src}
+                      alt={openImage.title}
+                      className="mx-auto block h-auto max-h-[75svh] w-auto max-w-full object-contain"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                  <p className="mt-2 text-center text-xs text-mist">Use &quot;Open original&quot; to view the full image in a new tab.</p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </>
   );
 }
