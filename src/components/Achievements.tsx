@@ -64,7 +64,7 @@ export default function Achievements() {
                     data-cursor="link"
                     className="relative mt-auto inline-flex min-h-10 items-center gap-1 pt-5 text-xs font-semibold tracking-wide text-bone underline decoration-[#d9b46a]/60 underline-offset-4 hover:decoration-[#d9b46a]"
                   >
-                    View certificate ↗
+                    View certificate ?
                   </a>
                 )}
               </article>
@@ -73,13 +73,12 @@ export default function Achievements() {
         ))}
       </div>
 
-      {/* certifications rail */}
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
-            Certified <span className="text-mist">· {certifications.length} credentials</span>
+            Certified <span className="text-mist">? {certifications.length} credentials</span>
           </h3>
-          <p className="text-xs text-smoke">{issuers.join(' · ')}</p>
+          <p className="text-xs text-smoke">{issuers.join(' ? ')}</p>
         </div>
         <div className="group/rail relative">
           <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
@@ -133,7 +132,7 @@ export default function Achievements() {
         <AnimatePresence>
           {openImage && (
             <motion.div
-              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -143,28 +142,48 @@ export default function Achievements() {
               aria-label={openImage.title}
             >
               <motion.div
-                className="relative w-full max-w-5xl"
+                className="relative flex max-h-full w-full max-w-6xl flex-col"
                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="mb-3 flex items-start justify-between gap-4">
-                  <div>
+                <div className="mb-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{openImage.issuer}</p>
-                    <h4 className="mt-1 text-lg font-semibold text-bone">{openImage.title}</h4>
+                    <h4 className="mt-1 text-base font-semibold text-bone sm:text-lg">{openImage.title}</h4>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setOpenImage(null)}
-                    aria-label="Close certificate"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
-                  >
-                    ?
-                  </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <a
+                      href={openImage.src}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-bone hover:bg-white/20 sm:px-4"
+                    >
+                      Open original
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setOpenImage(null)}
+                      aria-label="Close certificate"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+                    >
+                      ?
+                    </button>
+                  </div>
                 </div>
-                <img src={openImage.src} alt={openImage.title} className="max-h-[80vh] w-full rounded-xl bg-white object-contain" />
+                <div className="min-h-0 overflow-auto rounded-xl bg-[#f7f4ef] p-2 ring-1 ring-white/10 sm:p-3">
+                  <a href={openImage.src} target="_blank" rel="noreferrer" className="block" aria-label="Open certificate image in new tab">
+                    <img
+                      src={openImage.src}
+                      alt={openImage.title}
+                      className="mx-auto block h-auto w-full max-w-full object-contain"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </a>
+                </div>
               </motion.div>
             </motion.div>
           )}
