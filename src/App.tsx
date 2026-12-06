@@ -19,7 +19,7 @@ import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
 
-// Overlays are only needed on demand â€” split them out of the first load.
+// Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
@@ -69,14 +69,14 @@ function Series() {
       try {
         sessionStorage.setItem(STORAGE_KEY, id);
       } catch {
-        /* storage unavailable â€” profile simply won't persist */
+        /* storage unavailable — profile simply won't persist */
       }
       if (stage !== 'home') {
         window.scrollTo(0, 0);
         setStage('home');
       } else {
         const p = viewerProfiles.find((v) => v.id === id)!;
-        setToast(`Now watching as ${p.name} â€” ${p.blurb.toLowerCase()}`);
+        setToast(`Now watching as ${p.name} — ${p.blurb.toLowerCase()}`);
         scrollTo(0, { offset: 0 });
       }
     },

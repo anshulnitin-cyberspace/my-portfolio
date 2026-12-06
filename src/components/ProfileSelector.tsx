@@ -13,7 +13,7 @@ export function ProfileAvatar({ id, size = 'lg' }: { id: ProfileId; size?: 'sm' 
       </span>
     );
   }
-  const glyph = { recruiter: 'R', developer: '</>', creative: 'âœ¦' }[id];
+  const glyph = { recruiter: 'R', developer: '</>', creative: '✦' }[id];
   return (
     <span
       className={`relative flex items-center justify-center overflow-hidden font-display text-bone ${box}`}
@@ -74,7 +74,7 @@ export default function ProfileSelector({ onPick }: { onPick: (id: ProfileId) =>
         ))}
       </motion.ul>
       <p className="relative mt-12 max-w-md text-center text-xs leading-relaxed text-smoke">
-        Every profile watches the same true story of {profile.displayName} â€” it only changes what plays first.
+        Every profile watches the same true story of {profile.displayName} — it only changes what plays first.
       </p>
     </motion.div>
   );
