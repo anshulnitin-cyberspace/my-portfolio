@@ -320,13 +320,13 @@ export const achievements: Achievement[] = [
   },
 ];
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = { issuer: string; name: string; link?: string; image?: string };
 
 export const certifications: Certification[] = [
   { issuer: 'Cisco', name: 'Introduction to Cybersecurity', link: 'https://www.credly.com/badges/2e84a3bb-4f52-4e68-87af-b70b3984b33a' },
   { issuer: 'IBM', name: 'Cybersecurity Fundamentals', link: 'https://www.credly.com/earner/earned/badge/a57fd15c-4722-4bca-b44c-867dcf75550e' },
   { issuer: 'Cisco', name: 'Linux Unhatched', link: 'https://www.credly.com/earner/earned/badge/32a25190-440e-4bbe-a62f-a539b4e577a9' },
-  { issuer: 'IIT Madras', name: 'Data Science and AI', link: '' },
+  { issuer: 'IIT Madras', name: 'Data Science and AI', image: import.meta.env.BASE_URL + 'assets/madras-datascience-ai.jpg' },
   { issuer: 'Deloitte', name: 'Deloitte Australia - Cyber Job Simulation', link: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_6af9e03b291935b56013ee57_1794761224974_completion_certificate.pdf' },
   { issuer: 'Mastercard', name: 'Mastercard - Cybersecurity Job Simulation', link: 'https://www.theforage.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_6af9e03b291935b56013ee57_1794805982353_completion_certificate.pdf' },
   { issuer: 'Tata Group', name: 'Tata - Cybersecurity Analyst Job Simulation', link: 'https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gmf3ypEXBj2wvfQWC_ifobHAoMjQs9s6bKS_6af9e03b291935b56013ee57_1796230448439_completion_certificate.pdf' },
@@ -670,4 +670,5 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certifications.length} Certifications`, palette: crimson },
   story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
 };
+
 

@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { achievements, certifications } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 import { RailButtons } from './Rail';
@@ -18,6 +18,16 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 export default function Achievements() {
   const rail = useRef<HTMLDivElement>(null);
   const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
+  const [openImage, setOpenImage] = useState<{ src: string; title: string; issuer: string } | null>(null);
+
+  useEffect(() => {
+    if (!openImage) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenImage(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openImage]);
 
   return (
     <>
@@ -73,29 +83,92 @@ export default function Achievements() {
         </div>
         <div className="group/rail relative">
           <div ref={rail} className="rail gutter flex snap-x gap-3 overflow-x-auto py-5">
-            {certifications.map((c, i) => (
-              <motion.a
-                key={c.name}
-                href={c.link}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="link"
-                className="group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
-                  <span className="text-sm text-smoke transition group-hover:text-bone">↗</span>
-                </div>
-                <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
-              </motion.a>
-            ))}
+            {certifications.map((c, i) => {
+              const cardClass = 'group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30';
+              const inner = (
+                <>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
+                    <span className="text-sm text-smoke transition group-hover:text-bone">{c.image ? 'View' : '?'}</span>
+                  </div>
+                  <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
+                </>
+              );
+
+              return c.image ? (
+                <motion.button
+                  key={c.name}
+                  type="button"
+                  data-cursor="view"
+                  onClick={() => setOpenImage({ src: c.image!, title: c.name, issuer: c.issuer })}
+                  className={cardClass}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
+                >
+                  {inner}
+                </motion.button>
+              ) : (
+                <motion.a
+                  key={c.name}
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="link"
+                  className={cardClass}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
+                >
+                  {inner}
+                </motion.a>
+              );
+            })}
           </div>
           <RailButtons rail={rail} />
         </div>
+
+        <AnimatePresence>
+          {openImage && (
+            <motion.div
+              className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpenImage(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={openImage.title}
+            >
+              <motion.div
+                className="relative w-full max-w-5xl"
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                transition={{ duration: 0.35, ease: EASE }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="mb-3 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{openImage.issuer}</p>
+                    <h4 className="mt-1 text-lg font-semibold text-bone">{openImage.title}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpenImage(null)}
+                    aria-label="Close certificate"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"
+                  >
+                    ?
+                  </button>
+                </div>
+                <img src={openImage.src} alt={openImage.title} className="max-h-[80vh] w-full rounded-xl bg-white object-contain" />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );
